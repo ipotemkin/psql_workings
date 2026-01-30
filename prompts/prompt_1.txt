@@ -1,0 +1,25 @@
+Создай скрипт на python + postgres_driver.py который делает следующее:
+
+1. Создает таблицы
+
+CREATE TABLE IF NOT EXISTS users (
+  id   SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  age  INT CHECK (age >= 0)
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id         SERIAL PRIMARY KEY,
+  user_id    INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  amount     NUMERIC(10,2) NOT NULL,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+2. Добавляет 3 пользователей и 2 заказа у разных пользователей. Использует параметризованные запросы (%s) и транзакции (with conn:).
+
+3. Делает агрегирующий запрос: сумма заказов по каждому пользователю.
+Показать всех пользователей, даже без заказов (LEFT JOIN), отсортировать по сумме по убыванию.
+
+4. Вывести результат в консоль в читабельном виде (например, Имя — 1250.00).
+
+5. Обработать исключения (подсказка: psycopg2.Error) и гарантированно закрыть соединение.
